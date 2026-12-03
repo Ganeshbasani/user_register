@@ -1,319 +1,79 @@
-<div align="center">
+# AWS Serverless User Registration & Login
 
-# 🚀 AWS Serverless User Registration & Login System
+An early cloud engineering project demonstrating how a browser-based registration and login interface can communicate with Python AWS Lambda functions through Amazon API Gateway, with user records stored in DynamoDB.
 
-![AWS](https://img.shields.io/badge/AWS-Serverless-orange?style=for-the-badge&logo=amazonaws)
-![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python)
-![AWS Lambda](https://img.shields.io/badge/AWS-Lambda-FF9900?style=for-the-badge&logo=awslambda)
-![API Gateway](https://img.shields.io/badge/API-Gateway-7B42BC?style=for-the-badge)
-![DynamoDB](https://img.shields.io/badge/DynamoDB-NoSQL-4053D6?style=for-the-badge&logo=amazondynamodb)
-![Amazon S3](https://img.shields.io/badge/Amazon-S3-569A31?style=for-the-badge&logo=amazons3)
-![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
+> **Learning project — not production authentication.** The current handlers store and compare plaintext test passwords. Use synthetic credentials only. Before any real deployment, replace this mechanism with a managed identity provider or appropriate password hashing and session management. No production security or availability guarantee is claimed.
 
-### 🔐 Secure • Scalable • Cloud-Native Authentication System
+## Architecture
 
-*A modern authentication system built using AWS Serverless technologies to provide secure user registration and login without managing backend servers.*
-
----
-
-</div>
-
-# 📖 Overview
-
-The **AWS Serverless User Registration & Login System** is a cloud-native authentication application that enables users to securely register and log into a web application using AWS services.
-
-Instead of using traditional backend servers, the application leverages **AWS Lambda**, **Amazon API Gateway**, **Amazon DynamoDB**, and **Amazon S3** to create a scalable, highly available, and cost-effective authentication platform.
-
-This project demonstrates modern cloud architecture, REST API integration, serverless computing, and frontend-backend communication.
-
----
-
-# ✨ Features
-
-- 👤 User Registration
-- 🔐 Secure Login Authentication
-- ☁️ Fully Serverless Backend
-- ⚡ REST API Integration
-- 🗄️ Amazon DynamoDB Database
-- 🌐 Static Website Hosting using Amazon S3
-- 📱 Responsive User Interface
-- 📊 CloudWatch Logging
-- 🔒 IAM Security
-- 📈 Auto Scaling
-- 💰 Cost Efficient Architecture
-
----
-
-# 🏗️ Solution Architecture
-
-```text
-                        User
-                          │
-                          ▼
-        ┌────────────────────────────┐
-        │ HTML • CSS • JavaScript UI │
-        └────────────────────────────┘
-                          │
-                          ▼
-                 Amazon API Gateway
-                          │
-              ┌───────────┴───────────┐
-              ▼                       ▼
-      Register Lambda          Login Lambda
-              │                       │
-              └───────────┬───────────┘
-                          ▼
-                  Amazon DynamoDB
+```mermaid
+flowchart LR
+    A[HTML / CSS / JavaScript] --> B[API Gateway REST API]
+    B --> C[Register Lambda]
+    B --> D[Login Lambda]
+    C --> E[(DynamoDB Users)]
+    D --> E
 ```
 
----
+The frontend is designed for static hosting on Amazon S3. IAM roles grant the Lambdas access to DynamoDB.
 
-# 📸 Application Preview
+## Features
 
-> Place the following screenshots inside the **screenshots/** folder.
+- Browser-based registration and login forms
+- Python Lambda handlers for registration and login
+- API Gateway REST endpoints with CORS configuration
+- DynamoDB username lookup and user registration
+- Basic duplicate-user and invalid-login handling
+- Infrastructure setup walkthroughs
 
-## 🏠 Home Page
+## Screenshots
 
-![Home](screenshots/home.png)
+| Home | Registration | Login |
+| --- | --- | --- |
+| ![Home](screenshots/home.png) | ![Registration](screenshots/register.png) | ![Login](screenshots/login.png) |
 
----
-
-## 📝 Registration Page
-
-![Register](screenshots/register.png)
-
----
-
-## 🔑 Login Page
-
-![Login](screenshots/login.png)
-
----
-
-## ✅ Registration Successful
-
-![Success](screenshots/success.png)
-
----
-
-## 📊 User Dashboard
-
-![Dashboard](screenshots/dashboard.png)
-
----
-
-## 📱 Mobile Responsive View
-
-![Mobile](screenshots/mobile.png)
-
----
-
-# ⚙️ Technology Stack
-
-| Category | Technology |
-|----------|------------|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Python |
-| Cloud Platform | Amazon Web Services |
-| Compute | AWS Lambda |
-| API | Amazon API Gateway |
-| Database | Amazon DynamoDB |
-| Storage | Amazon S3 |
-| Monitoring | Amazon CloudWatch |
-| Security | AWS IAM |
-
----
-
-# ☁️ AWS Services Used
-
-| Service | Description |
-|----------|-------------|
-| AWS Lambda | Executes backend business logic |
-| API Gateway | Exposes REST API endpoints |
-| DynamoDB | Stores user credentials |
-| Amazon S3 | Hosts frontend website |
-| IAM | Access & Permission Management |
-| CloudWatch | Logs and Monitoring |
-
----
-
-# 📂 Project Structure
+## Repository structure
 
 ```text
-aws_register_login/
-
+user_register/
 ├── backend/
 │   ├── register.py
-│   ├── login.py
-│   ├── requirements.txt
-│   └── utils.py
-│
+│   └── login.py
 ├── frontend/
-│   ├── index.html
 │   ├── register.html
 │   ├── login.html
-│   ├── css/
-│   └── js/
-│
+│   └── welcome.html
 ├── infrastructure/
-│   ├── template.yaml
-│   ├── deployment.yml
-│   └── cloudformation/
-│
+│   ├── api-gateway-setup.md
+│   ├── dynamodb-setup.md
+│   └── iam-role-setup.md
 ├── screenshots/
-│   ├── home.png
-│   ├── register.png
-│   ├── login.png
-│   ├── success.png
-│   ├── dashboard.png
-│   └── mobile.png
-│
-├── README.md
-└── LICENSE
+└── index.html
 ```
 
----
+## Setup (sandbox AWS account)
 
-# 🔄 Application Workflow
-
-```text
-User Opens Website
-        │
-        ▼
-Registration / Login Form
-        │
-        ▼
-Amazon API Gateway
-        │
-        ▼
-AWS Lambda Function
-        │
-        ▼
-Amazon DynamoDB
-        │
-        ▼
-Store / Retrieve User Information
-        │
-        ▼
-Return Response
-        │
-        ▼
-Display Success or Login Result
-```
-
----
-
-# 🔒 Security Features
-
-- Secure REST APIs
-- Input Validation
-- AWS IAM Role-Based Permissions
-- Serverless Security Architecture
-- CloudWatch Monitoring
-- Error Handling
-- Scalable Infrastructure
-
----
-
-# 📊 Key Features
-
-| Feature | Status |
-|----------|:------:|
-| User Registration | ✅ |
-| User Login | ✅ |
-| REST APIs | ✅ |
-| AWS Lambda | ✅ |
-| DynamoDB | ✅ |
-| Amazon S3 Hosting | ✅ |
-| Responsive UI | ✅ |
-| Cloud Deployment | ✅ |
-
----
-
-# 📈 Benefits
-
-- 🚀 Fully Serverless
-- ⚡ High Performance
-- 📈 Automatic Scaling
-- 💰 Low Operational Cost
-- 🔐 Secure Authentication
-- ☁️ Cloud Native
-- 🛠 Easy Deployment
-- 🌍 Highly Available
-
----
-
-# 🚀 Future Enhancements
-
-- JWT Authentication
-- Password Encryption
-- Forgot Password
-- Email Verification
-- OTP Authentication
-- AWS Cognito Integration
-- Admin Dashboard
-- User Profile Management
-- Docker Deployment
-- Terraform Support
-- CI/CD Pipeline
-- Multi-Factor Authentication (MFA)
-
----
-
-# 📚 Learning Outcomes
-
-This project demonstrates hands-on experience with:
-
-- AWS Serverless Computing
-- REST API Development
-- Cloud Deployment
-- DynamoDB Integration
-- Lambda Functions
-- API Gateway
-- Frontend & Backend Integration
-- Cloud Security
-- Authentication Systems
-
----
-
-# 🛠️ Installation
+Clone the project:
 
 ```bash
-# Clone Repository
-
-git clone https://github.com/Ganeshbasani/aws_register_login.git
-
-# Move into project
-
-cd aws_register_login
+git clone https://github.com/Ganeshbasani/user_register.git
+cd user_register
 ```
 
-Deploy:
+Follow the infrastructure notes in order:
 
-- Upload Lambda Functions
-- Create API Gateway
-- Configure DynamoDB Table
-- Upload Frontend to Amazon S3
-- Access the Hosted Website
+1. [DynamoDB table setup](infrastructure/dynamodb-setup.md)
+2. [Lambda IAM role setup](infrastructure/iam-role-setup.md)
+3. [API Gateway configuration](infrastructure/api-gateway-setup.md)
 
----
+Deploy the Python handlers to Lambda, configure the frontend's API endpoint for your own sandbox environment, and test with fictional accounts. Remove any provisioned cloud resources after experimentation to avoid unnecessary costs.
 
-# 👨‍💻 Author
+## Technology stack
 
-## Ganesh Basani
+Python · AWS Lambda · Amazon API Gateway · DynamoDB · AWS IAM · HTML · CSS · JavaScript
 
-**B.Tech – Computer Science & Engineering**
+## Learning outcomes
 
-🌟 Aspiring Software Engineer | Cloud & Full Stack Developer
+Serverless architecture, request/response handling, API integration, NoSQL persistence, cloud permissions and frontend-to-backend communication.
 
-**GitHub:** https://github.com/Ganeshbasani
-
----
-
-<div align="center">
-
-## ⭐ Star this repository if you found it useful!
-
-### Built with ❤️ using AWS Serverless Technologies
-
-</div>
+[Ganesh Basani — engineering portfolio](https://github.com/Ganeshbasani)
